@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Free CIN and LLPIN checker: paste a list, one per line, and see for each whether it is valid and exactly what is wrong — company or LLP, listed or unlisted, state, year of incorporation and company type." />
+<meta name="description" content="Free CIN and LLPIN checker: paste a list, one per line, and see for each whether it is valid and exactly what is wrong — company or LLP, listed or unlisted, domain/industry (NIC), state, year of incorporation and company type." />
 <link rel="icon" href="data:," />
 <title>CIN &amp; LLPIN Checker — Free Tool | FileSure</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
     box-shadow:0 5px 0 var(--brand-deep),0 20px 32px -14px rgba(126,63,143,.7)}
   .btn-start:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brand-deep)}
 
-  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
   /* ---------- hero: lavender/peach gradient, faint + grid ---------- */
   .hero-band{position:relative;overflow:hidden;padding-bottom:56px;
@@ -93,7 +93,7 @@
   .by strong{color:var(--navy);font-weight:650}
 
   /* ---------- checker: the white search card ---------- */
-  .checker{max-width:1080px;margin:38px auto 0;background:#fff;border:1px solid #e4dcee;
+  .checker{max-width:1140px;margin:38px auto 0;background:#fff;border:1px solid #e4dcee;
     border-radius:var(--radius);overflow:hidden;text-align:left;scroll-margin-top:84px;
     box-shadow:0 3px 0 var(--lav-2),0 30px 60px -28px rgba(126,63,143,.4)}
   body.is-valid .checker{border-color:var(--pink-line);box-shadow:0 3px 0 var(--pink-line),0 30px 60px -28px rgba(168,50,111,.45)}
@@ -202,8 +202,10 @@
   .pill.missing{background:var(--lav);color:var(--muted);box-shadow:inset 0 0 0 1px var(--lav-2)}
   .pos-note{color:var(--muted);font-size:.82rem;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
 
-  table.results{font-size:.88rem}
-  table.results th,table.results td{padding:10px 8px}
+  table.results{font-size:.85rem}
+  table.results th,table.results td{padding:10px 7px}
+  td.domain .nic-code{font-family:"IBM Plex Mono",monospace;font-weight:700;color:var(--navy);white-space:nowrap}
+  td.domain .sub2{font-size:.8rem;color:var(--grey)}
   tr.result-row{cursor:pointer}
   tr.result-row:hover td{background:#fdf7fb}
   tr.result-row.selected td{background:var(--lav)}
@@ -306,6 +308,7 @@
   .hit-mark{font-size:.74rem;font-weight:750;color:var(--pink-deep);white-space:nowrap}
   .not-found{font-size:.9rem;color:var(--rose);font-weight:600;margin:12px 0 0}
   .states{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .divisions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
   .state{display:flex;gap:8px;align-items:baseline;padding:7px 10px;background:#fff;
     border:1px solid var(--line);border-radius:9px;font-size:.89rem;min-width:0;
     box-shadow:0 2px 0 var(--line);color:var(--grey)}
@@ -364,6 +367,7 @@
     .stat + .stat{border-left:none}
     .lookups{grid-template-columns:1fr}
     .states{grid-template-columns:1fr 1fr}
+    .divisions{grid-template-columns:1fr}
     .seg.w1{flex-basis:56px}.seg.w2{flex-basis:70px}.seg.w3{flex-basis:84px}
     .seg.w4{flex-basis:96px}.seg.w5{flex-basis:118px}.seg.w6{flex-basis:140px}
     th,td{padding:8px 6px}
@@ -414,7 +418,7 @@
 <div class="wrap">
   <header class="hero">
     <h1>India’s CINs &amp; LLPINs, <span class="accent">decoded.</span></h1>
-    <p class="sub">Paste a list — one CIN or LLPIN per line — and know what each one means before you deal with the company behind it: valid or not (and exactly what is wrong), company or LLP, listed or unlisted, state, year of incorporation and company type.</p>
+    <p class="sub">Paste a list — one CIN or LLPIN per line — and know what each one means before you deal with the company behind it: valid or not (and exactly what is wrong), company or LLP, listed or unlisted, domain/industry from its NIC code, state, year of incorporation and company type.</p>
     <p class="by">Built by <strong>Manav Jain</strong> for FileSure</p>
   </header>
 
@@ -466,7 +470,8 @@ AAB-1234</textarea>
     <table class="results" aria-label="Results for each CIN or LLPIN">
       <thead><tr>
         <th>#</th><th>Number</th><th>Valid?</th><th>Company or LLP</th><th>Listed?</th>
-        <th>State</th><th>Year</th><th>Company type</th><th>What's wrong / what it means</th>
+        <th>Domain / Industry (NIC)</th><th>State</th><th>Year</th><th>Company type</th>
+        <th>What's wrong / what it means</th>
       </tr></thead>
       <tbody id="resultsBody"></tbody>
     </table>
@@ -513,7 +518,7 @@ AAB-1234</textarea>
     <p class="section-note">No account, no waiting, nothing leaves your browser.</p>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Paste your list</h3><p>One CIN or LLPIN per line — from company pages, invoices or MCA filings. Commas and semicolons work too.</p></div>
-      <div class="step"><div class="num">2</div><h3>Read each row</h3><p>Every number gets its own row: valid or not, company or LLP, listed or unlisted, state, year and company type.</p></div>
+      <div class="step"><div class="num">2</div><h3>Read each row</h3><p>Every number gets its own row: valid or not, company or LLP, listed or unlisted, domain/industry (NIC), state, year and company type.</p></div>
       <div class="step"><div class="num">3</div><h3>Fix the exact part</h3><p>Errors name the exact position. Tap a row for its part-by-part breakdown, with codes lit up in the tables below.</p></div>
     </div>
   </section>
@@ -540,10 +545,9 @@ AAB-1234</textarea>
     </section>
 
     <section class="card lookup wide" aria-label="Industry NIC sectors">
-      <h3><span class="n">2</span> · Industry (NIC code)</h3>
-      <p class="hint">Positions 2–6 — five digits. The first digit (position 2) gives the broad sector below; the full five digits identify the specific industry.</p>
-      <table><thead><tr><th class="mono">First digit</th><th>Sector</th><th></th></tr></thead>
-      <tbody id="nicBody"></tbody></table>
+      <h3><span class="n">2</span> · Domain / Industry (NIC code)</h3>
+      <p class="hint">Positions 2–6 — five digits. The first two digits are the NIC division (MCA main division of industrial activity), which gives the company's domain below — e.g. 17110 is division 17, manufacturing of textiles, not mining. The remaining digits narrow the specific activity.</p>
+      <div class="divisions" id="nicGrid"></div>
       <p class="not-found" id="nicMiss" hidden></p>
     </section>
 
@@ -565,7 +569,7 @@ AAB-1234</textarea>
     <h3>What is a CIN made of?</h3>
     <p>Six parts in 21 characters: listing status (1), industry NIC code (2–6), state (7–8), year of incorporation (9–12), ownership type (13–15) and the registration number given by the Registrar of Companies (16–21).</p>
     <h3>What is an LLPIN, and what does it encode?</h3>
-    <p>An LLPIN (Limited Liability Partnership Identification Number) is the number MCA gives a Limited Liability Partnership. It is three letters and four digits, written AAA-1234 (for example AAB-1234). Unlike a CIN it encodes nothing else — no listed/unlisted status, no state and no year of incorporation — so those columns say “Not encoded” for an LLP. To see an LLP's state, incorporation date and partners, look its LLPIN up in MCA master data.</p>
+    <p>An LLPIN (Limited Liability Partnership Identification Number) is the number MCA gives a Limited Liability Partnership. It is three letters and four digits, written AAA-1234 (for example AAB-1234). Unlike a CIN it encodes nothing else — no listed/unlisted status, no domain/industry, no state and no year of incorporation — so those columns say “Not encoded” for an LLP. To see an LLP's state, incorporation date and partners, look its LLPIN up in MCA master data.</p>
     <h3>Can I paste a whole list at once?</h3>
     <p>Yes — that is the point of this page. Paste one CIN or LLPIN per line (commas and semicolons also separate them), mixing companies and LLPs freely. Each number gets its own result row instantly, and you can copy the results or download them as CSV.</p>
     <h3>I pasted a PAN or GSTIN by mistake. What happens?</h3>
@@ -595,18 +599,83 @@ AAB-1234</textarea>
 
   var LISTING = { U:"Unlisted", L:"Listed" };
 
-  var NIC = {
-    "0":"Agriculture, forestry and fishing",
-    "1":"Mining and quarrying",
-    "2":"Manufacturing — food, textiles, wood and paper",
-    "3":"Manufacturing — chemicals, metals, machinery and electronics",
-    "4":"Electricity, gas, water and construction",
-    "5":"Trade, hotels, restaurants, transport and storage",
-    "6":"Information, finance, insurance, real estate and business services",
-    "7":"Professional, scientific, technical and administrative services",
-    "8":"Public administration, education, health and social work",
-    "9":"Arts, other services, households and extraterritorial bodies"
+  /* NIC divisions (first two digits of the 5-digit code), per MCA's main
+     divisions of industrial activity (NIC-2004), as used inside a CIN. */
+  var NIC_DIVISIONS = {
+    "01":"Agriculture & allied — agriculture, hunting and related services",
+    "02":"Agriculture & allied — forestry, logging and related services",
+    "05":"Agriculture & allied — fishing and fish hatcheries/farms",
+    "10":"Mining & quarrying — coal and lignite, extraction of peat",
+    "11":"Mining & quarrying — crude petroleum and natural gas extraction",
+    "12":"Mining & quarrying — uranium and thorium ores",
+    "13":"Mining & quarrying — metal ores",
+    "14":"Mining & quarrying — other mining and quarrying",
+    "15":"Manufacturing (food) — food products and beverages",
+    "16":"Manufacturing (food) — tobacco products",
+    "17":"Manufacturing (textiles) — manufacture of textiles",
+    "18":"Manufacturing (textiles) — wearing apparel, dressing/dyeing of fur",
+    "19":"Manufacturing (leather) — leather, luggage, handbags, saddlery & footwear",
+    "20":"Manufacturing (wood) — wood and cork products, except furniture",
+    "21":"Manufacturing (paper) — paper and paper products",
+    "22":"Manufacturing (paper) — publishing, printing and recorded media",
+    "23":"Manufacturing (metals & chemicals) — coke, refined petroleum & nuclear fuel",
+    "24":"Manufacturing (metals & chemicals) — chemicals and chemical products",
+    "25":"Manufacturing (metals & chemicals) — rubber and plastic products",
+    "26":"Manufacturing (metals & chemicals) — other non-metallic mineral products",
+    "27":"Manufacturing (metals & chemicals) — basic metals",
+    "28":"Manufacturing (metals & chemicals) — fabricated metal products",
+    "29":"Manufacturing (machinery) — machinery and equipment n.e.c.",
+    "30":"Manufacturing (machinery) — office, accounting & computing machinery",
+    "31":"Manufacturing (machinery) — electrical machinery and apparatus n.e.c.",
+    "32":"Manufacturing (machinery) — radio, TV & communication equipment",
+    "33":"Manufacturing (machinery) — medical, precision & optical instruments, watches & clocks",
+    "34":"Manufacturing (machinery) — motor vehicles, trailers & semi-trailers",
+    "35":"Manufacturing (machinery) — other transport equipment",
+    "36":"Manufacturing (other) — furniture; manufacturing n.e.c.",
+    "37":"Manufacturing (other) — recycling",
+    "40":"Electricity, gas & water — electricity, gas, steam & hot water supply",
+    "41":"Electricity, gas & water — collection, purification & distribution of water",
+    "45":"Construction",
+    "50":"Trading — sale, maintenance & repair of motor vehicles/motorcycles; retail automotive fuel",
+    "51":"Trading — wholesale & commission trade, except motor vehicles",
+    "52":"Trading — retail trade, except motor vehicles; repair of personal & household goods",
+    "55":"Trading — hotels and restaurants",
+    "60":"Transport, storage & communications — land transport; transport via pipelines",
+    "61":"Transport, storage & communications — water transport",
+    "62":"Transport, storage & communications — air transport",
+    "63":"Transport, storage & communications — supporting/auxiliary transport, travel agencies",
+    "64":"Transport, storage & communications — post and telecommunications",
+    "65":"Finance — financial intermediation, except insurance & pension funding",
+    "66":"Insurance — insurance & pension funding, except compulsory social security",
+    "67":"Finance — activities auxiliary to financial intermediation",
+    "70":"Real estate & renting — real estate activities",
+    "71":"Real estate & renting — renting of machinery/equipment & personal/household goods",
+    "72":"Business services — computer and related activities",
+    "73":"Community, personal & social — research and development",
+    "74":"Business services — other business activities",
+    "75":"Services — public administration & defence, compulsory social security",
+    "80":"Services — education",
+    "85":"Services — health and social work",
+    "90":"Services — sewage/refuse disposal, sanitation & similar activities",
+    "91":"Services — membership organisations n.e.c.",
+    "92":"Services — recreational, cultural & sporting activities",
+    "93":"Services — other service activities",
+    "95":"Services — private households as employers of domestic staff",
+    "96":"Services — undifferentiated goods-producing activities of private households",
+    "97":"Services — undifferentiated service-producing activities of private households",
+    "99":"Services — extra-territorial organisations and bodies"
   };
+  function nicDomain(industry){
+    if(!industry) return {code:"", label:"", full:"—"};
+    if(!/^[0-9]{5}$/.test(industry)){
+      var why = /^[0-9]+$/.test(industry) ? "incomplete NIC code" : "NIC code must be 5 digits";
+      return {code:industry, label:why, full:industry + " — " + why};
+    }
+    var div = industry.slice(0,2);
+    var label = NIC_DIVISIONS[div] ||
+      ("division " + div + " is not in the MCA main-division list");
+    return {code:industry, label:label, full:industry + " — " + label};
+  }
 
   var STATES = {
     AN:"Andaman and Nicobar Islands", AP:"Andhra Pradesh", AR:"Arunachal Pradesh",
@@ -688,7 +757,9 @@ AAB-1234</textarea>
   }
   buildRows("listingBody", LISTING);
   buildRows("ownershipBody", OWNERSHIP);
-  buildRows("nicBody", NIC);
+  document.getElementById("nicGrid").innerHTML = Object.keys(NIC_DIVISIONS).sort().map(function(k){
+    return '<div class="state" data-code="'+esc(k)+'"><b>'+esc(k)+'</b><span>'+esc(NIC_DIVISIONS[k])+'</span></div>';
+  }).join("");
 
   document.getElementById("statesGrid").innerHTML = Object.keys(STATES).map(function(k){
     return '<div class="state" data-code="'+esc(k)+'"><b>'+esc(k)+'</b><span>'+esc(STATES[k])+'</span></div>';
@@ -772,10 +843,23 @@ AAB-1234</textarea>
       miss.textContent = "“" + code + "” is not a recognised state/UT code — it is not in this table.";
     } else { miss.hidden = true; miss.textContent = ""; }
   }
+  function highlightNic(division){
+    var found = false;
+    document.querySelectorAll("#nicGrid .state").forEach(function(el){
+      var hit = division !== "" && el.getAttribute("data-code") === division;
+      el.classList.toggle("hit", hit);
+      if(hit) found = true;
+    });
+    var miss = document.getElementById("nicMiss");
+    if(division !== "" && !found){
+      miss.hidden = false;
+      miss.textContent = "Division \u201c" + division + "\u201d is not in the MCA main-division list above.";
+    } else { miss.hidden = true; miss.textContent = ""; }
+  }
   function clearHighlights(){
     highlight("listingBody","listingMiss","","listing code");
     highlight("ownershipBody","ownershipMiss","","ownership code");
-    highlight("nicBody","nicMiss","","industry sector digit");
+    highlightNic("");
     highlightStates("");
   }
 
@@ -857,8 +941,10 @@ AAB-1234</textarea>
     }
 
     var valid = errors.length === 0;
+    var domain = nicDomain(seg.industry);
     return {
       input: code, display: code, kind: "CIN", entity: "Company",
+      domain: domain.full, domainCode: domain.code, domainLabel: domain.label,
       valid: valid, errors: errors, seg: seg,
       listed: LISTING[seg.listing] || (seg.listing ? "Unknown (“"+seg.listing+"”)" : "—"),
       state: STATES[seg.state] ? seg.state + " — " + STATES[seg.state]
@@ -869,7 +955,8 @@ AAB-1234</textarea>
       meaning: valid
         ? LISTING[seg.listing] + " " + OWNERSHIP[seg.ownership] + " registered in " +
           STATES[seg.state] + " (" + seg.state + ") in " + seg.year +
-          ", industry NIC " + seg.industry + ", registration number " + seg.reg + "."
+          ", in the domain/industry NIC " + domain.full +
+          ", registration number " + seg.reg + "."
         : ""
     };
   }
@@ -924,10 +1011,11 @@ AAB-1234</textarea>
       input: code, display: canonical, kind: "LLPIN", entity: "LLP",
       valid: valid, errors: errors, core: core,
       listed: "Not encoded", state: "Not encoded", year: "Not encoded",
+      domain: "Not encoded", domainCode: "", domainLabel: "Not encoded",
       type: "Limited Liability Partnership (LLP)",
       meaning: valid
         ? "LLP Identification Number " + canonical + "." + note +
-          " An LLPIN encodes no listed/unlisted status, state or year — look it up in MCA master data for those."
+          " An LLPIN encodes no listed/unlisted status, domain/industry, state or year — look it up in MCA master data for those."
         : ""
     };
   }
@@ -960,7 +1048,8 @@ AAB-1234</textarea>
     return {
       input: code, display: code, kind: what || "Neither", entity: "Neither",
       valid: false, errors: errors, core: code.replace(/-/g,""),
-      listed: "—", state: "—", year: "—", type: "—", meaning: ""
+      listed: "—", state: "—", year: "—", type: "—", meaning: "",
+      domain: "—", domainCode: "", domainLabel: ""
     };
   }
 
@@ -1038,6 +1127,13 @@ AAB-1234</textarea>
     renderDetail(results[selectedIndex] || null);
   }
 
+  function domainCell(r){
+    if(r.domain === "Not encoded") return fieldCell("Domain / Industry (NIC)", r.domain);
+    if(!r.domainCode) return '<td data-label="Domain / Industry (NIC)">—</td>';
+    return '<td data-label="Domain / Industry (NIC)" class="domain">' +
+      '<span class="nic-code">'+esc(r.domainCode)+'</span>' +
+      '<span class="sub2">'+esc(r.domainLabel)+'</span></td>';
+  }
   function fieldCell(label, value){
     var cls = value === "Not encoded" ? ' class="not-encoded"' : "";
     var shown = value === "Not encoded" ? "— Not encoded" : value;
@@ -1071,12 +1167,13 @@ AAB-1234</textarea>
         '<td data-label="Company or LLP"><strong>'+esc(r.entity)+'</strong>'+
           '<span class="sub2">'+esc(r.kind)+'</span></td>' +
         fieldCell("Listed?", r.listed) +
+        domainCell(r) +
         fieldCell("State", r.state) +
         fieldCell("Year", r.year) +
         fieldCell("Company type", r.type) +
         '<td data-label="What\'s wrong / what it means">'+wrong+'</td></tr>';
     }).join("") + (results.length > RENDER_CAP
-      ? '<tr><td colspan="9" style="text-align:center;color:var(--muted)">Showing the first ' +
+      ? '<tr><td colspan="10" style="text-align:center;color:var(--muted)">Showing the first ' +
         RENDER_CAP + ' of ' + results.length + ' rows so the page stays fast — the count above, ' +
         'Copy results and Download CSV include all ' + results.length + '.</td></tr>'
       : '');
@@ -1100,8 +1197,7 @@ AAB-1234</textarea>
       highlight("listingBody","listingMiss", r.seg.listing, "listing code");
       highlight("ownershipBody","ownershipMiss",
         r.seg.ownership.length===3 ? r.seg.ownership : "", "ownership code");
-      highlight("nicBody","nicMiss",
-        r.seg.industry ? r.seg.industry[0] : "", "industry sector digit");
+      highlightNic(/^[0-9]{2}/.test(r.seg.industry) ? r.seg.industry.slice(0,2) : "");
       highlightStates(r.seg.state.length===2 ? r.seg.state : "");
     } else if(r.entity === "Neither"){
       detailTitle.textContent = "Neither a CIN nor an LLPIN";
@@ -1110,7 +1206,7 @@ AAB-1234</textarea>
       clearHighlights();
     } else {
       detailTitle.textContent = "The LLPIN, split into its parts";
-      detailNote.textContent = "An LLPIN is a serial number for a Limited Liability Partnership: 3 letters and 4 digits, written AAA-1234. It encodes no listed/unlisted status, state or year of incorporation.";
+      detailNote.textContent = "An LLPIN is a serial number for a Limited Liability Partnership: 3 letters and 4 digits, written AAA-1234. It encodes no listed/unlisted status, domain/industry, state or year of incorporation.";
       renderLLPParts(r);
       clearHighlights();
     }
@@ -1167,7 +1263,7 @@ AAB-1234</textarea>
         '<td>An LLPIN ends after the 4 digits — remove these.</td>' +
         '<td><span class="pill bad">✗ Wrong</span></td></tr>';
     }
-    rowsHtml += '<tr><td><strong>Listed / state / year</strong><br><span class="pos-note">Not in the number</span></td>' +
+    rowsHtml += '<tr><td><strong>Listed / domain / state / year</strong><br><span class="pos-note">Not in the number</span></td>' +
       '<td class="mono">—</td>' +
       '<td>Not encoded in an LLPIN. MCA master data for this LLPIN shows its registered office, incorporation date and partners.</td>' +
       '<td><span class="pill missing">Not encoded</span></td></tr>';
@@ -1184,13 +1280,14 @@ AAB-1234</textarea>
           if(!v) return "L = Listed, U = Unlisted";
           return LISTING[v] ? LISTING[v] + " company" : "“"+v+"” — must be L (Listed) or U (Unlisted)";
         }},
-      { key:"industry", label:"Industry (NIC)", pos:"Positions 2–6", len:5, w:"w5",
+      { key:"industry", label:"Domain / Industry (NIC)", pos:"Positions 2–6", len:5, w:"w5",
         ok:function(v){ return /^[0-9]{5}$/.test(v); },
         meaning:function(v){
-          if(!v) return "5-digit NIC industry code";
+          if(!v) return "5-digit NIC code — its first two digits give the company's domain";
           if(!/^[0-9]+$/.test(v)) return "Must be 5 digits";
-          var sector = NIC[v[0]];
-          return "NIC code " + v + (sector ? " — first digit " + v[0] + ": " + sector : "");
+          if(v.length < 5) return "5-digit NIC code (incomplete)";
+          var d = nicDomain(v);
+          return "NIC code " + v + " — division " + v.slice(0,2) + ": " + d.label;
         }},
       { key:"state", label:"State / UT", pos:"Positions 7–8", len:2, w:"w2",
         ok:function(v){ return !!STATES[v]; },
@@ -1257,11 +1354,11 @@ AAB-1234</textarea>
   function resultRows(){
     return results.map(function(r, i){
       return [String(i+1), r.display, r.valid ? "Valid" : "Invalid", r.entity,
-              r.listed, r.state, r.year, r.type,
+              r.listed, r.domain, r.state, r.year, r.type,
               r.valid ? r.meaning : r.errors.join(" ")];
     });
   }
-  var HEADERS = ["#","Number","Valid?","Company or LLP","Listed?","State","Year",
+  var HEADERS = ["#","Number","Valid?","Company or LLP","Listed?","Domain / Industry (NIC)","State","Year",
                  "Company type","What's wrong / what it means"];
 
   copyBtn.addEventListener("click", function(){
