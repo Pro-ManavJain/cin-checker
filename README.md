@@ -3,8 +3,7 @@
 Paste a Corporate Identity Number (CIN) and instantly see what each part
 means, explained for someone who has never seen one.
 
-**Live page:** _(add GitHub Pages / Vercel / Netlify URL after deploying)_
-**GitHub:** [https://github.com/Pro-ManavJain](https://pro-manavjain.github.io/cin-checker/)
+**Live page:** [https://github.com/Pro-ManavJain](https://pro-manavjain.github.io/cin-checker/)
 
 ## What it does
 
