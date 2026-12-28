@@ -438,3 +438,54 @@ export the whole unedited chat history of this project till now in a markdown fi
 Exporting full unedited project chat to markdown.
 
 ---
+
+## Manav Jain (User) — 28 December 2026, 06:36:45 PM IST
+
+[The user attached a photo: workspace/user/media\_library/image/image-575a8bb8.png]
+[The user attached a photo: workspace/user/media\_library/image/image-4a901588.png]
+The result table is not showing company domain via NIC code so add that column in result table and also adjust what it means colums acc to the result
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:36:52 PM IST
+
+Adding Domain/Industry (NIC) column + adjusting meaning column.
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:38:20 PM IST
+
+Domain column added ✓ 17110 now correctly Manufacturing (textiles), meaning sentence updated, CSV included.
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:38:21 PM IST
+
+[Shown to the user as its own item: the Space "CIN Checker", slug cin-checker.]
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:38:21 PM IST
+
+Pushing updated version to GitHub live site now.
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:38:24 PM IST
+
+[Shown to the user as its own item: a browser task card "Browser", widget browser-task:browser-task:064df6d3-6f63-5ce9-a92d-3410d9c3d19a.]
+
+- Add NIC code domain column to table
+- Completed
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:41:30 PM IST
+
+Live site updated ✓ Domain column showing textiles on pro-manavjain.github.io/cin-checker
+
+---
+
+## Muse (Assistant) — 28 December 2026, 06:45:57 PM IST
+
+Re-exporting with every conversation + proper timestamps.
