@@ -8,7 +8,7 @@ means, explained for someone who has never seen one.
 ## What it does
 
 - Instant breakdown as you type — no submit button, works when typing slowly.
-- Whole page turns green when the CIN is valid and red when it is not, with
+- Tool tells us with
   specific position-by-position errors (too short/long, listing letter, NIC
   digits, state code, year, ownership type, registration number).
 - Visual split of the CIN into its 6 labelled parts, plus an explanatory
